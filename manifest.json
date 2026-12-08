@@ -6,6 +6,15 @@
     "description": "Self-hosted Apple TV design system for Jellyfin Web across Desktop, Mobile, and TV layouts. Restyles the home hero, carousels, cards, item details, video player OSD, Better Group, Seerr Bridge, and supporting plugins while hiding technical badge clutter.",
     "owner": "PandowLIVE",
     "category": "General",
-    "versions": []
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "See https://github.com/PandowLIVE/jellyfin-plugin-appletv-theme/releases/tag/v1.0.0",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/PandowLIVE/jellyfin-plugin-appletv-theme/releases/download/v1.0.0/appletv-theme_1.0.0.0.zip",
+        "checksum": "a5ca5a5e7cd1e9abeaa471fddec46f47",
+        "timestamp": "2026-12-08T22:23:32Z"
+      }
+    ]
   }
 ]
