@@ -251,3 +251,142 @@
   background: rgba(140, 26, 22, 0.92) !important;
   border-color: rgba(255, 69, 58, 0.5) !important;
 }
+
+/* Better Group v1.1.0 Semantic Layout, Inputs & Library Search */
+.bg-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bg-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bg-section-head h2,
+.bg-section-head h3 {
+  margin: 0 !important;
+}
+
+.bg-refresh-btn {
+  min-width: 38px !important;
+  min-height: 38px !important;
+  padding: 6px 12px !important;
+  border-radius: var(--atv-r-pill) !important;
+  background: var(--atv-surface-2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--atv-label) !important;
+}
+
+.bg-refresh-btn:hover {
+  background: var(--atv-surface-3) !important;
+}
+
+.bg-code-input,
+.bg-search-input {
+  flex: 1 1 200px;
+  min-height: 44px;
+  padding: 10px 16px !important;
+  border-radius: var(--atv-r-md) !important;
+  background: var(--atv-surface-2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--atv-label) !important;
+  font-family: var(--atv-font-sans) !important;
+  font-size: 0.95rem !important;
+}
+
+.bg-code-input {
+  max-width: 240px;
+  font-family: var(--atv-font-mono) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.bg-code-input:focus,
+.bg-search-input:focus,
+.bg-device-select:focus {
+  outline: none !important;
+  border-color: var(--atv-accent) !important;
+  box-shadow: 0 0 0 3px var(--atv-focus-glow) !important;
+}
+
+.bg-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.bg-device-select {
+  min-height: 44px;
+  padding: 10px 14px !important;
+  border-radius: var(--atv-r-md) !important;
+  background: var(--atv-surface-2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--atv-label) !important;
+  font-family: var(--atv-font-sans) !important;
+}
+
+.bg-row-active {
+  border-color: rgba(48, 209, 88, 0.45) !important;
+  background: rgba(48, 209, 88, 0.09) !important;
+}
+
+.bg-row-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.bg-row-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--atv-label);
+}
+
+.bg-row-meta {
+  font-size: 0.85rem;
+  color: var(--atv-label-secondary);
+  margin-top: 2px;
+}
+
+.bg-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.bg-empty {
+  padding: 20px;
+  border-radius: var(--atv-r-md);
+  background: var(--atv-surface-1);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  color: var(--atv-label-secondary);
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.bg-hud-meta {
+  font-size: 0.82rem;
+  color: var(--atv-label-secondary);
+  margin-top: 4px;
+}
+
+.bg-peer-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--atv-label);
+}
+
+.bg-peer-name .material-icons {
+  font-size: 15px !important;
+  color: #FFD07B;
+}

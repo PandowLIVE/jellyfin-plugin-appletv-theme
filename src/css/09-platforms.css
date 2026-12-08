@@ -88,6 +88,12 @@ html.layout-mobile .sb-modal .sb-dialog {
   border: none !important;
 }
 
+@media (max-width: 600px) {
+  .sb-sheet-grabber {
+    display: block !important;
+  }
+}
+
 /* Mobile Floating Liquid Glass Bottom Tab Bar */
 html.layout-mobile .atv-mobile-tabbar {
   position: fixed;
@@ -108,7 +114,8 @@ html.layout-mobile .atv-mobile-tabbar {
 }
 
 html.layout-mobile.atv-player-active .atv-mobile-tabbar,
-html.layout-mobile.atv-login-active .atv-mobile-tabbar {
+html.layout-mobile.atv-login-active .atv-mobile-tabbar,
+html.layout-mobile.sb-modal-open .atv-mobile-tabbar {
   display: none !important;
 }
 

@@ -233,3 +233,117 @@
   background: rgba(140, 26, 22, 0.92) !important;
   border-color: rgba(255, 69, 58, 0.5) !important;
 }
+
+/* SeerrBridge v1.12.0 Summary Pills, Downloads, Season Picker & Sheet Polish */
+.sb-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sb-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--atv-r-pill);
+  background: var(--atv-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--atv-label-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: var(--atv-font-sans);
+}
+
+.sb-summary-pill.active {
+  background: rgba(10, 132, 255, 0.2);
+  border-color: rgba(10, 132, 255, 0.42);
+  color: #82C4FF;
+}
+
+.sb-summary-pill.warn {
+  background: rgba(255, 159, 10, 0.18);
+  border-color: rgba(255, 159, 10, 0.4);
+  color: #FFD07B;
+}
+
+.sb-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 6px;
+  border-radius: var(--atv-r-pill);
+  background: var(--atv-accent);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.sb-dl-card {
+  background: var(--atv-surface-1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--atv-r-md) !important;
+  padding: 16px 18px !important;
+  box-shadow: var(--atv-shadow-card);
+}
+
+.sb-sheet-grabber {
+  display: none;
+  width: 40px;
+  height: 5px;
+  border-radius: var(--atv-r-pill);
+  background: rgba(255, 255, 255, 0.34);
+  margin: 10px auto 4px;
+}
+
+.sb-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+
+.sb-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--atv-r-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--atv-label-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sb-modal-seasons {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--atv-separator);
+}
+
+.sb-modal-seasons h3 {
+  margin: 0 0 12px !important;
+  font-family: var(--atv-font-sans) !important;
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+  color: var(--atv-label) !important;
+}
+
+.sb-modal-seasons .sb-seasons {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+.sb-modal-seasons .sb-season {
+  background: var(--atv-surface-2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--atv-r-md) !important;
+  padding: 10px 12px !important;
+}
