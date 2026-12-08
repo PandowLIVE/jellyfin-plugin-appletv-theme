@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "1.2.0.0",
+        "changelog": "See https://github.com/PandowLIVE/jellyfin-plugin-appletv-theme/releases/tag/v1.2.0",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/PandowLIVE/jellyfin-plugin-appletv-theme/releases/download/v1.2.0/appletv-theme_1.2.0.0.zip",
+        "checksum": "de0f635e32c740e723f5fe9d0ca767ae",
+        "timestamp": "2026-12-08T23:19:04Z"
+      },
+      {
         "version": "1.1.0.0",
         "changelog": "See https://github.com/PandowLIVE/jellyfin-plugin-appletv-theme/releases/tag/v1.1.0",
         "targetAbi": "10.11.0.0",
