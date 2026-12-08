@@ -50,6 +50,29 @@ html.layout-mobile .je-header-buttons-tray {
   flex-wrap: nowrap !important;
 }
 
+html.layout-mobile header.MuiAppBar-root .MuiToolbar-root {
+  min-height: 56px !important;
+  padding: 6px 12px !important;
+  gap: 8px !important;
+}
+
+html.layout-mobile header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
+  padding: 3px 6px !important;
+  max-width: none !important;
+}
+
+html.layout-mobile header.MuiAppBar-root .MuiStack-root > a:not(:first-child) {
+  display: none !important;
+}
+
+html.layout-mobile header.MuiAppBar-root .MuiIconButton-root,
+html.layout-mobile header.MuiAppBar-root .je-header-buttons-tray .headerButton {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+}
+
 html.layout-mobile .skinHeader .headerLeft::-webkit-scrollbar,
 html.layout-mobile .je-header-actions-row::-webkit-scrollbar,
 html.layout-mobile .je-header-buttons-tray::-webkit-scrollbar {
@@ -173,6 +196,9 @@ html.layout-tv {
 
 /* GPU Performance Guard: avoid costly full-width backdrop-filter blurs on TV clients */
 html.layout-tv.atv-tv-reduced-blur .skinHeader,
+html.layout-tv.atv-tv-reduced-blur header.MuiAppBar-root,
+html.layout-tv.atv-tv-reduced-blur header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root,
+html.layout-tv.atv-tv-reduced-blur header.MuiAppBar-root .MuiIconButton-root,
 html.layout-tv.atv-tv-reduced-blur .mainDrawer,
 html.layout-tv.atv-tv-reduced-blur .headerTabs .emby-tabs-slider,
 html.layout-tv.atv-tv-reduced-blur .videoOsdBottom .osdControls,
@@ -186,6 +212,7 @@ html.layout-tv.atv-tv-reduced-blur .skip-button {
 }
 
 html.layout-tv.atv-tv-reduced-blur .skinHeader.skinHeader-withBackground,
+html.layout-tv.atv-tv-reduced-blur header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root,
 html.layout-tv.atv-tv-reduced-blur .mainDrawer,
 html.layout-tv.atv-tv-reduced-blur .bg-hud-panel,
 html.layout-tv.atv-tv-reduced-blur .dialog,

@@ -132,6 +132,39 @@
         return '';
     }
 
+    function syncNavbarActiveLink() {
+        const links = document.querySelectorAll('header.MuiAppBar-root .MuiStack-root > a[href]');
+        if (!links.length) return;
+        const hash = (location.hash || '#/home').toLowerCase();
+        const qIdx = hash.indexOf('?');
+        const routePart = qIdx < 0 ? hash : hash.slice(0, qIdx);
+        const params = new URLSearchParams(qIdx < 0 ? '' : hash.slice(qIdx + 1));
+
+        links.forEach((a) => {
+            const href = (a.getAttribute('href') || '').toLowerCase();
+            let active = false;
+            if (href === '#/' || href === '#/home') {
+                active = (routePart === '#/' || routePart === '#/home' || routePart === '#' || routePart === '') && !params.has('tab');
+            } else if (href.includes('tab=1')) {
+                active = routePart === '#/home' && params.get('tab') === '1';
+            } else if (href.includes('#/seerr')) {
+                active = routePart.startsWith('#/seerr');
+            } else if (href.includes('#/bettergroup')) {
+                active = routePart.startsWith('#/bettergroup');
+            } else if (href.includes('topparentid=')) {
+                const hq = href.indexOf('?');
+                const hParams = new URLSearchParams(hq < 0 ? '' : href.slice(hq + 1));
+                const tid = hParams.get('topparentid');
+                active = !!tid && params.get('topparentid') === tid;
+            } else {
+                const hq = href.indexOf('?');
+                const hRoute = hq < 0 ? href : href.slice(0, hq);
+                active = !!hRoute && routePart === hRoute;
+            }
+            a.classList.toggle('atv-nav-active', active);
+        });
+    }
+
     function ensureMobileTabBar() {
         if (tabBarEl && document.body.contains(tabBarEl)) return tabBarEl;
 
@@ -245,6 +278,7 @@
     // ------------------------------------------------------------------
     function onRouteOrViewChange() {
         scheduleViewportUpdate();
+        syncNavbarActiveLink();
         syncMobileTabBar();
         scheduleAnchor();
     }
@@ -254,6 +288,7 @@
         installCascadeAnchor();
         installTvFocusHelper();
         updateViewportState();
+        syncNavbarActiveLink();
         syncMobileTabBar();
         loadServerConfig();
 
@@ -269,6 +304,7 @@
 
         setInterval(() => {
             updateViewportState();
+            syncNavbarActiveLink();
             syncMobileTabBar();
         }, 1500);
     }

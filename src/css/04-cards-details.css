@@ -2,7 +2,23 @@
    Media Cards, Detail Pages, Search, Settings, Modals & Login
    ========================================================================== */
 
-/* ---- Content Cards (Opaque Elevated Surfaces — Never Glass) ---- */
+/* ---- Content Cards (Opaque Elevated Surfaces — Tactile Apple TV Lift & Sheen) ---- */
+.itemsContainer.scrollSlider,
+.itemsContainer.vertical-wrap {
+  padding-top: 12px !important;
+  padding-bottom: 20px !important;
+}
+
+.card {
+  position: relative;
+  transition: z-index 0s;
+}
+
+.card:hover,
+.card:focus-within {
+  z-index: 6;
+}
+
 .cardBox {
   background: transparent !important;
   box-shadow: none !important;
@@ -10,28 +26,75 @@
 }
 
 .cardScalable {
+  position: relative;
+  transform-origin: center center;
   border-radius: var(--atv-r-md) !important;
   overflow: hidden !important;
   background: var(--atv-surface-1) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: var(--atv-shadow-card) !important;
   transition:
-    transform var(--atv-dur-med) var(--atv-ease),
-    box-shadow var(--atv-dur-med) var(--atv-ease),
-    border-color var(--atv-dur-fast) var(--atv-ease) !important;
+    transform 280ms var(--atv-ease),
+    box-shadow 280ms var(--atv-ease),
+    border-color 180ms var(--atv-ease) !important;
   will-change: transform;
 }
 
-.card-hoverable:hover .cardScalable,
-.card:focus-visible .cardScalable,
-.card:focus-within .cardScalable {
-  transform: scale(1.04) !important;
-  box-shadow: var(--atv-shadow-focus) !important;
-  border-color: rgba(255, 255, 255, 0.26) !important;
+.cardScalable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 28%, transparent 56%);
+  transition: opacity 260ms var(--atv-ease);
 }
 
 .cardImageContainer {
   border-radius: var(--atv-r-md) !important;
+  transition: transform 360ms var(--atv-ease) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .cardScalable {
+    transform: translateY(-5px) scale(1.055) !important;
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.78),
+      0 8px 20px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+  }
+
+  .card:hover .cardScalable::after {
+    opacity: 1;
+  }
+
+  .card:hover .cardImageContainer {
+    transform: scale(1.035);
+  }
+
+  .card:hover .cardText-first,
+  .card:hover .cardText-first a {
+    color: #FFFFFF !important;
+  }
+}
+
+.card:focus-visible .cardScalable,
+.card:focus-within .cardScalable {
+  transform: translateY(-5px) scale(1.055) !important;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.78),
+    0 8px 20px rgba(0, 0, 0, 0.55),
+    0 0 0 2px rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
+}
+
+.card:focus-within .cardScalable::after {
+  opacity: 1;
 }
 
 .cardPadder {
@@ -55,6 +118,7 @@
   letter-spacing: -0.01em;
   color: var(--atv-label) !important;
   margin-top: 8px !important;
+  transition: color 180ms var(--atv-ease);
 }
 
 .cardText-secondary {
@@ -64,29 +128,41 @@
   margin-top: 2px !important;
 }
 
-/* Hover Overlay — Subtle Clear Liquid Glass Play Pill Only */
+/* Hover Overlay — Bottom Vignette & Frosted Liquid Glass Play Pill */
 .cardOverlayContainer {
-  background: rgba(11, 11, 13, 0.28) !important;
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.03) 0%, rgba(11, 11, 13, 0.14) 54%, rgba(11, 11, 13, 0.64) 100%) !important;
   border-radius: var(--atv-r-md) !important;
   transition: opacity var(--atv-dur-fast) var(--atv-ease) !important;
 }
 
 .cardOverlayFab-primary {
-  background: var(--atv-glass-clear-bg) !important;
-  backdrop-filter: var(--atv-glass-clear-blur) !important;
-  -webkit-backdrop-filter: var(--atv-glass-clear-blur) !important;
-  border: 1px solid var(--atv-glass-border) !important;
+  background: rgba(28, 28, 34, 0.62) !important;
+  backdrop-filter: blur(18px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: var(--atv-label) !important;
   width: 52px !important;
   height: 52px !important;
   border-radius: var(--atv-r-pill) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  transform: scale(0.92);
+  transition:
+    transform 220ms var(--atv-ease),
+    background-color 180ms var(--atv-ease),
+    color 180ms var(--atv-ease),
+    border-color 180ms var(--atv-ease) !important;
+}
+
+.card:hover .cardOverlayFab-primary,
+.card:focus-within .cardOverlayFab-primary {
+  transform: scale(1);
 }
 
 .cardOverlayFab-primary:hover {
   background: var(--atv-cta-bg) !important;
   color: var(--atv-cta-fg) !important;
-  transform: scale(1.08);
+  border-color: transparent !important;
+  transform: scale(1.08) !important;
 }
 
 .cardOverlayButton-br .cardOverlayButton {

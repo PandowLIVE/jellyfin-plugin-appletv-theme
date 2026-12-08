@@ -55,6 +55,113 @@ header.MuiAppBar-root button,
   flex-shrink: 0 !important;
 }
 
+/* Modern MUI Navbar — Floating Apple TV Liquid Glass Navigation Capsule */
+header.MuiAppBar-root .MuiToolbar-root {
+  min-height: 68px !important;
+  padding: 8px max(28px, env(safe-area-inset-right, 28px)) 8px max(28px, env(safe-area-inset-left, 28px)) !important;
+  gap: 14px;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+}
+
+header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 4px 6px !important;
+  margin-right: auto !important;
+  border-radius: var(--atv-r-pill) !important;
+  background: rgba(24, 24, 30, 0.64) !important;
+  backdrop-filter: blur(26px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  max-width: calc(100vw - 320px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root::-webkit-scrollbar {
+  display: none;
+}
+
+header.MuiAppBar-root .MuiStack-root > a {
+  border-radius: var(--atv-r-pill) !important;
+  padding: 6px 14px !important;
+  min-height: 36px !important;
+  font-family: var(--atv-font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: var(--atv-label-secondary) !important;
+  transition:
+    background-color 160ms var(--atv-ease),
+    color 160ms var(--atv-ease),
+    box-shadow 180ms var(--atv-ease) !important;
+}
+
+header.MuiAppBar-root .MuiStack-root > a:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: var(--atv-label) !important;
+}
+
+header.MuiAppBar-root .MuiStack-root > a.atv-nav-active {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0B0B0D !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+header.MuiAppBar-root .MuiStack-root > a.atv-nav-active:not([href="#/"]) svg,
+header.MuiAppBar-root .MuiStack-root > a.atv-nav-active:not([href="#/"]) .material-icons {
+  color: #0B0B0D !important;
+}
+
+header.MuiAppBar-root .MuiStack-root > a[href="#/"].atv-nav-active {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+header.MuiAppBar-root .je-header-actions-host {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+header.MuiAppBar-root .MuiIconButton-root,
+header.MuiAppBar-root .je-header-buttons-tray .headerButton {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  padding: 6px !important;
+  margin: 0 2px !important;
+  border-radius: var(--atv-r-pill) !important;
+  background: rgba(24, 24, 30, 0.52) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  color: var(--atv-label) !important;
+  transition:
+    background-color 160ms var(--atv-ease),
+    border-color 160ms var(--atv-ease),
+    transform 160ms var(--atv-ease) !important;
+}
+
+header.MuiAppBar-root .MuiIconButton-root:hover,
+header.MuiAppBar-root .je-header-buttons-tray .headerButton:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: scale(1.05);
+}
+
+header.MuiAppBar-root .MuiAvatar-root {
+  width: 32px !important;
+  height: 32px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+}
+
 .skinHeader .pageTitle {
   font-family: var(--atv-font-sans) !important;
   font-weight: 600 !important;

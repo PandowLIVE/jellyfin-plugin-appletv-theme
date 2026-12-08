@@ -39,7 +39,14 @@
 
 /* Discovery Carousel Cards (.sb-card) */
 .sb-section .sb-card {
+  position: relative;
   cursor: pointer;
+  transition: z-index 0s;
+}
+
+.sb-section .sb-card:hover,
+.sb-section .sb-card:focus-visible {
+  z-index: 6;
 }
 
 .sb-section .sb-card .cardIndicators {

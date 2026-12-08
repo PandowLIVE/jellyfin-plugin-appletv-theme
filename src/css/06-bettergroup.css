@@ -159,6 +159,8 @@
 }
 
 .bg-pick-card {
+  position: relative;
+  transform-origin: center center;
   background: var(--atv-surface-2) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: var(--atv-r-md) !important;
@@ -169,15 +171,38 @@
   cursor: pointer;
   box-shadow: var(--atv-shadow-card) !important;
   transition:
-    transform var(--atv-dur-med) var(--atv-ease),
-    box-shadow var(--atv-dur-med) var(--atv-ease),
-    border-color var(--atv-dur-fast) var(--atv-ease) !important;
+    transform 280ms var(--atv-ease),
+    box-shadow 280ms var(--atv-ease),
+    border-color 180ms var(--atv-ease) !important;
 }
 
-.bg-pick-card:hover {
-  transform: scale(1.04) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-  box-shadow: var(--atv-shadow-focus) !important;
+.bg-pick-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 30%, transparent 56%);
+  transition: opacity 240ms var(--atv-ease);
+}
+
+.bg-pick-card:hover,
+.bg-pick-card:focus-visible {
+  z-index: 5;
+  transform: translateY(-5px) scale(1.055) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.78),
+    0 8px 20px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+.bg-pick-card:hover::after,
+.bg-pick-card:focus-visible::after {
+  opacity: 1;
 }
 
 .bg-pick-img {
