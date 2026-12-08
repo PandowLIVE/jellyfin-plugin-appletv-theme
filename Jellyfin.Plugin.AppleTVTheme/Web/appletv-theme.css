@@ -171,12 +171,11 @@ header.MuiAppBar-root {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
-  border-bottom: 1px solid transparent !important;
+  border-bottom: none !important;
   color: var(--atv-label) !important;
   transition:
     background-color var(--atv-dur-med) var(--atv-ease),
-    backdrop-filter var(--atv-dur-med) var(--atv-ease),
-    border-color var(--atv-dur-med) var(--atv-ease) !important;
+    backdrop-filter var(--atv-dur-med) var(--atv-ease) !important;
 }
 
 html.atv-scrolled .skinHeader,
@@ -186,8 +185,8 @@ html.atv-scrolled header.MuiAppBar-root,
   background-color: var(--atv-glass-regular-bg) !important;
   backdrop-filter: var(--atv-glass-regular-blur) !important;
   -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
-  border-bottom-color: var(--atv-glass-border) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), var(--atv-glass-highlight) !important;
+  border-bottom: none !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32) !important;
 }
 
 /* Keep home hero header transparent until scrolled */
@@ -195,7 +194,7 @@ html:not(.atv-scrolled) body.withSectionTabs .skinHeader.skinHeader-withBackgrou
   background: linear-gradient(180deg, rgba(11, 11, 13, 0.74) 0%, rgba(11, 11, 13, 0) 100%) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-bottom-color: transparent !important;
+  border-bottom: none !important;
   box-shadow: none !important;
 }
 
@@ -204,6 +203,7 @@ html:not(.atv-scrolled) body.withSectionTabs .skinHeader.skinHeader-withBackgrou
   padding: 6px max(20px, env(safe-area-inset-right, 20px)) 6px max(20px, env(safe-area-inset-left, 20px)) !important;
   align-items: center;
   flex-wrap: nowrap !important;
+  border-bottom: none !important;
 }
 
 .skinHeader a,
@@ -223,6 +223,7 @@ header.MuiAppBar-root .MuiToolbar-root {
   gap: 14px;
   align-items: center !important;
   flex-wrap: nowrap !important;
+  border-bottom: none !important;
 }
 
 header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
