@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Seerr Bridge (Discover, Search, Requests & Download Modal)
+   ========================================================================== */
+
+/* Segmented Tabs inside #/seerr Hub */
+.sb-hub-tabs {
+  margin: 12px 0 18px !important;
+}
+
+.sb-hub-tabs .emby-tabs-slider {
+  display: inline-flex !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  background: var(--atv-surface-1) !important;
+  border: 1px solid var(--atv-hairline) !important;
+  border-radius: var(--atv-r-pill) !important;
+}
+
+.sb-hub-tabs .emby-tab-button {
+  margin: 0 !important;
+  padding: 8px 20px !important;
+  border-radius: var(--atv-r-pill) !important;
+  color: var(--atv-label-secondary) !important;
+  font-weight: 600 !important;
+  min-height: 38px;
+  transition: background-color var(--atv-dur-fast) var(--atv-ease), color var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+.sb-hub-tabs .emby-tab-button-active {
+  background: var(--atv-cta-bg) !important;
+  color: var(--atv-cta-fg) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.sb-hub-search {
+  max-width: 680px;
+  margin-bottom: 20px !important;
+}
+
+/* Discovery Carousel Cards (.sb-card) */
+.sb-section .sb-card {
+  cursor: pointer;
+}
+
+.sb-section .sb-card .cardIndicators {
+  top: 8px !important;
+  right: 8px !important;
+}
+
+/* Requests Scope Filter Pills (Mine / Everyone) */
+.sb-req-head {
+  margin-bottom: 10px !important;
+  align-items: center !important;
+}
+
+.sb-req-scope {
+  display: inline-flex !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  background: var(--atv-surface-1) !important;
+  border: 1px solid var(--atv-hairline) !important;
+  border-radius: var(--atv-r-pill) !important;
+}
+
+.sb-req-scope .emby-button {
+  min-height: 36px !important;
+  padding: 6px 16px !important;
+  border-radius: var(--atv-r-pill) !important;
+  color: var(--atv-label-secondary) !important;
+  box-shadow: none !important;
+}
+
+.sb-req-scope .emby-button.raised.button-submit {
+  background: var(--atv-cta-bg) !important;
+  color: var(--atv-cta-fg) !important;
+}
+
+.sb-req-summary {
+  margin: 4px 0 18px !important;
+  font-size: 0.92rem !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--atv-label-secondary) !important;
+}
+
+/* Request List Rows — Apple Grouped Inset List */
+.sb-req-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sb-req {
+  background: var(--atv-surface-1) !important;
+  border: 1px solid var(--atv-separator) !important;
+  border-radius: var(--atv-r-lg) !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  transition: background-color var(--atv-dur-fast) var(--atv-ease), border-color var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+.sb-req:hover {
+  background: var(--atv-surface-2) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.sb-req .sb-req-img {
+  border-radius: var(--atv-r-sm) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.sb-req h3 {
+  font-family: var(--atv-font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em;
+  color: var(--atv-label) !important;
+}
+
+.sb-req-state {
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  color: var(--atv-label-secondary) !important;
+}
+
+.sb-dl .embyProgressBar {
+  height: 6px !important;
+  border-radius: var(--atv-r-pill) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden;
+}
+
+.sb-dl .embyProgressBarForeground {
+  background: var(--atv-accent) !important;
+  border-radius: var(--atv-r-pill) !important;
+}
+
+.sb-seasons {
+  border-top-color: var(--atv-separator) !important;
+}
+
+.sb-season {
+  border-bottom-color: var(--atv-separator) !important;
+}
+
+.sb-note {
+  background: var(--atv-surface-1);
+  border: 1px solid var(--atv-separator);
+  border-radius: var(--atv-r-lg);
+  padding: 20px 24px;
+  color: var(--atv-label-secondary);
+}
+
+/* Seerr Media Detail Sheet Modal (.sb-modal / .sb-dialog) */
+.sb-modal {
+  background: rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.sb-modal .sb-dialog {
+  background: var(--atv-bg-elevated) !important;
+  border: 1px solid var(--atv-glass-border) !important;
+  border-radius: var(--atv-r-xl) !important;
+  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight) !important;
+  color: var(--atv-label) !important;
+  overflow: hidden !important;
+}
+
+.sb-hero::after {
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.18) 0%, rgba(20, 20, 24, 0.82) 72%, var(--atv-bg-elevated) 100%) !important;
+}
+
+.sb-hero-inner .card {
+  border-radius: var(--atv-r-md) !important;
+  overflow: hidden;
+  box-shadow: var(--atv-shadow-focus);
+}
+
+.sb-hero h2 {
+  font-family: var(--atv-font-sans) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--atv-label) !important;
+}
+
+.sb-hero .sb-meta {
+  color: var(--atv-label-secondary) !important;
+  opacity: 1 !important;
+}
+
+.sb-hero .sb-buttons .emby-button {
+  min-height: 44px !important;
+  padding: 10px 22px !important;
+  border-radius: var(--atv-r-pill) !important;
+}
+
+.sb-hero .sb-buttons .emby-button:not(.button-submit) {
+  background: var(--atv-glass-clear-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur);
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
+  border: 1px solid var(--atv-glass-border) !important;
+  color: var(--atv-label) !important;
+}
+
+.sb-close {
+  width: 40px !important;
+  height: 40px !important;
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur);
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
+  border: 1px solid var(--atv-glass-border) !important;
+  color: var(--atv-label) !important;
+}
+
+.sb-close:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+.sb-body {
+  color: var(--atv-label-secondary) !important;
+}
+
+.sb-toast {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-regular-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
+  border: 1px solid var(--atv-glass-border) !important;
+  border-radius: var(--atv-r-pill) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--atv-shadow-sheet) !important;
+}
+
+.sb-toast.err {
+  background: rgba(140, 26, 22, 0.92) !important;
+  border-color: rgba(255, 69, 58, 0.5) !important;
+}

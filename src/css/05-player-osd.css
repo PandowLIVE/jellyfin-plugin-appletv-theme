@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Video Player OSD & Intro Skipper — Clear Liquid Glass Transport Deck
+   ========================================================================== */
+
+.osdHeader {
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.78) 0%, transparent 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.videoOsdBottom {
+  background: linear-gradient(0deg, rgba(11, 11, 13, 0.88) 0%, rgba(11, 11, 13, 0.42) 60%, transparent 100%) !important;
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 20px)) !important;
+}
+
+.videoOsdBottom .osdControls {
+  max-width: min(980px, 94vw);
+  margin: 0 auto !important;
+  padding: 12px 20px !important;
+  border-radius: var(--atv-r-xl) !important;
+  background: var(--atv-glass-clear-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur) !important;
+  border: 1px solid var(--atv-glass-border) !important;
+  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight) !important;
+}
+
+.videoOsdBottom .osdTimeText,
+.videoOsdBottom .osdText {
+  font-family: var(--atv-font-sans) !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--atv-label) !important;
+  font-weight: 600 !important;
+}
+
+.videoOsdBottom .paper-icon-button-light {
+  color: var(--atv-label) !important;
+  border-radius: var(--atv-r-pill) !important;
+  transition: background-color var(--atv-dur-fast) var(--atv-ease), transform var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+.videoOsdBottom .paper-icon-button-light:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  transform: scale(1.06);
+}
+
+/* Scrubber Track & Pill Thumb */
+.osdPositionSliderContainer .mdl-slider-background-flex {
+  height: 6px !important;
+  border-radius: var(--atv-r-pill) !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+.osdPositionSliderContainer .mdl-slider-background-lower {
+  background: var(--atv-label) !important;
+  border-radius: var(--atv-r-pill) !important;
+}
+
+.osdPositionSlider::-webkit-slider-thumb {
+  background: var(--atv-label) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Intro Skipper Pill */
+.skip-button-container {
+  bottom: 132px !important;
+  right: max(28px, env(safe-area-inset-right, 28px)) !important;
+}
+
+.skip-button {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-regular-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
+  color: var(--atv-label) !important;
+  border: 1px solid var(--atv-glass-border) !important;
+  border-radius: var(--atv-r-pill) !important;
+  padding: 10px 22px !important;
+  font-family: var(--atv-font-sans) !important;
+  font-weight: 600 !important;
+  box-shadow: var(--atv-shadow-card), var(--atv-glass-highlight) !important;
+}
+
+.skip-button:hover {
+  background: var(--atv-cta-bg) !important;
+  color: var(--atv-cta-fg) !important;
+}

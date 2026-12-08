@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Cross-Platform Rules: Desktop, Mobile & TV (10-Foot UI + Focus Rings)
+   ========================================================================== */
+
+/* ---- Desktop (Mouse + Keyboard Navigation) ---- */
+html.layout-desktop :is(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--atv-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---- Mobile (Touch Targets, Safe Areas, Compact Sheets & Bottom Tab Bar) ---- */
+html.layout-mobile .skinHeader .headerButton,
+html.layout-mobile .emby-button,
+html.layout-mobile .sb-req-actions button,
+html.layout-mobile .bg-row button,
+html.layout-mobile .bg-hud-actions button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html.layout-mobile {
+  --slideshow-height: 58vh;
+  --slideshow-content-top: 48vh;
+}
+
+html.layout-mobile #slides-container {
+  height: var(--slideshow-height) !important;
+  min-height: 360px !important;
+}
+
+html.layout-mobile #slides-container .slide-content {
+  width: 92vw !important;
+  max-width: 92vw !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+html.layout-mobile #slides-container .logo-container .logo {
+  max-width: 78vw !important;
+}
+
+html.layout-mobile .skinHeader .headerLeft,
+html.layout-mobile .je-header-actions-row,
+html.layout-mobile .je-header-buttons-tray {
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  flex-wrap: nowrap !important;
+}
+
+html.layout-mobile .skinHeader .headerLeft::-webkit-scrollbar,
+html.layout-mobile .je-header-actions-row::-webkit-scrollbar,
+html.layout-mobile .je-header-buttons-tray::-webkit-scrollbar {
+  display: none !important;
+}
+
+html.layout-mobile .itemDetailPage .detailPageWrapperContainer {
+  margin-top: -10vh !important;
+}
+
+html.layout-mobile .itemDetailPage .detailPagePrimaryContainer,
+html.layout-mobile .itemDetailPage .detailRibbon,
+html.layout-mobile .itemDetailPage .detailPagePrimaryContent {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+html.layout-mobile .itemDetailPage .itemName,
+html.layout-mobile .itemDetailPage .originalTitle {
+  text-align: left !important;
+}
+
+html.layout-mobile .page:not(#videoOsdPage) {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html.layout-mobile .bg-hud-panel {
+  left: 10px !important;
+  right: 10px !important;
+  width: auto !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html.layout-mobile .sb-modal .sb-dialog {
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+/* Mobile Floating Liquid Glass Bottom Tab Bar */
+html.layout-mobile .atv-mobile-tabbar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 1050;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--atv-r-xl);
+  background: var(--atv-glass-regular-bg);
+  backdrop-filter: var(--atv-glass-regular-blur);
+  -webkit-backdrop-filter: var(--atv-glass-regular-blur);
+  border: 1px solid var(--atv-glass-border);
+  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight);
+}
+
+html.layout-mobile.atv-player-active .atv-mobile-tabbar,
+html.layout-mobile.atv-login-active .atv-mobile-tabbar {
+  display: none !important;
+}
+
+.atv-mobile-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 5px 4px;
+  border: none;
+  border-radius: var(--atv-r-lg);
+  background: transparent;
+  color: var(--atv-label-secondary);
+  font-family: var(--atv-font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--atv-dur-fast) var(--atv-ease), color var(--atv-dur-fast) var(--atv-ease);
+}
+
+.atv-mobile-tab .material-icons {
+  font-size: 21px;
+}
+
+.atv-mobile-tab.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--atv-label);
+}
+
+.atv-mobile-tab-dot {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 14px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--atv-green);
+  box-shadow: 0 0 0 2px var(--atv-bg-elevated);
+  display: none;
+}
+
+.atv-mobile-tab.has-dot .atv-mobile-tab-dot {
+  display: block;
+}
+
+/* ---- TV (10-Foot UI Legibility, D-Pad White Focus Halos & Smooth Performance) ---- */
+html.layout-tv {
+  font-size: clamp(18px, 1.25vw, 23px);
+  --slideshow-height: 82vh;
+  --slideshow-content-top: 68vh;
+}
+
+/* GPU Performance Guard: avoid costly full-width backdrop-filter blurs on TV clients */
+html.layout-tv.atv-tv-reduced-blur .skinHeader,
+html.layout-tv.atv-tv-reduced-blur .mainDrawer,
+html.layout-tv.atv-tv-reduced-blur .headerTabs .emby-tabs-slider,
+html.layout-tv.atv-tv-reduced-blur .videoOsdBottom .osdControls,
+html.layout-tv.atv-tv-reduced-blur .bg-hud-panel,
+html.layout-tv.atv-tv-reduced-blur .sb-modal,
+html.layout-tv.atv-tv-reduced-blur .dialog,
+html.layout-tv.atv-tv-reduced-blur .actionSheet,
+html.layout-tv.atv-tv-reduced-blur .skip-button {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.layout-tv.atv-tv-reduced-blur .skinHeader.skinHeader-withBackground,
+html.layout-tv.atv-tv-reduced-blur .mainDrawer,
+html.layout-tv.atv-tv-reduced-blur .bg-hud-panel,
+html.layout-tv.atv-tv-reduced-blur .dialog,
+html.layout-tv.atv-tv-reduced-blur .actionSheet {
+  background: rgba(20, 20, 25, 0.94) !important;
+  background-color: rgba(20, 20, 25, 0.94) !important;
+}
+
+html.layout-tv .emby-scroller,
+html.layout-tv .scrollSlider,
+html.layout-tv .itemsContainer {
+  padding-top: 14px !important;
+  padding-bottom: 22px !important;
+}
+
+/* Unmistakable Apple TV Focus Halo & Gentle Scale Elevation */
+html.layout-tv .card:focus .cardScalable,
+html.layout-tv .card:focus-within .cardScalable,
+html.layout-tv .sb-card:focus .cardScalable,
+html.layout-tv .bg-pick-card:focus {
+  transform: scale(1.06) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), var(--atv-shadow-focus) !important;
+  outline: none !important;
+}
+
+html.layout-tv .emby-button:focus,
+html.layout-tv .headerButton:focus,
+html.layout-tv .navMenuOption:focus,
+html.layout-tv .bg-row:focus-within,
+html.layout-tv .sb-req:focus-within,
+html.layout-tv .sb-req-img:focus,
+html.layout-tv .skip-button:focus,
+html.layout-tv .listItem-border:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.95) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.layout-tv .emby-button:focus,
+html.layout-tv .skip-button:focus {
+  transform: scale(1.05);
+}
+
+html.layout-tv :is(.detailButton, .emby-button, .card, .sb-card, .bg-pick-card, .bg-row, .sb-req) {
+  scroll-margin-top: 110px;
+}
+
+html.layout-tv #slides-container {
+  height: var(--slideshow-height) !important;
+}
+
+html.layout-tv .sectionTitle {
+  font-size: 1.5rem !important;
+}

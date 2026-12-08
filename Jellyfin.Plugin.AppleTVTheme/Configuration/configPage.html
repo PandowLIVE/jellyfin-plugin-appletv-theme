@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Apple TV Theme</title>
+</head>
+<body>
+<div id="AppleTVThemeConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="AppleTVThemeConfigForm">
+                <div class="sectionTitleContainer flex align-items-center">
+                    <h2 class="sectionTitle">Apple TV Theme</h2>
+                </div>
+                <p class="fieldDescription">
+                    Self-hosted native Apple TV (tvOS / Liquid Glass) UI theme across Desktop, Mobile, and TV layouts,
+                    with integrated styling for Better Group and Seerr Bridge.
+                </p>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input id="chkEnableTheme" type="checkbox" is="emby-checkbox" />
+                        <span>Enable Apple TV Theme Injection</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Automatically injects <code>/AppleTVTheme/theme.css</code> and <code>/AppleTVTheme/theme.js</code> into Jellyfin Web.
+                    </div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input id="chkEnableMobileTabBar" type="checkbox" is="emby-checkbox" />
+                        <span>Enable Mobile Bottom Tab Bar</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Shows a floating Liquid Glass tab bar on mobile screens for Home, Discover, Watch Party, Search, and Menu.
+                    </div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input id="chkHideTechnicalBadges" type="checkbox" is="emby-checkbox" />
+                        <span>Hide Technical Card &amp; Media Badges</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Hides resolution, codec, HDR, file size, and corner clutter badges while keeping watched, progress, and Seerr indicators.
+                    </div>
+                </div>
+
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label">
+                        <input id="chkTvReducedBlur" type="checkbox" is="emby-checkbox" />
+                        <span>TV Performance Mode (Reduced Full-Screen Blur)</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Uses calibrated high-opacity surfaces instead of costly full-width backdrop blurs on TV clients.
+                    </div>
+                </div>
+
+                <div class="inputContainer">
+                    <label class="inputLabel" for="txtBrandingSnippet">Optional Wrapper Client Fallback (Dashboard &rarr; General &rarr; Custom CSS)</label>
+                    <input id="txtBrandingSnippet" type="text" is="emby-input" readonly value='@import url("/AppleTVTheme/theme.css");' />
+                    <div class="fieldDescription">
+                        Optional one-liner if you use wrapper apps that bundle local HTML instead of loading server <code>/web/index.html</code>.
+                    </div>
+                </div>
+
+                <div>
+                    <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                        <span>Save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        (function () {
+            var pluginId = 'a7e4f2c1-8d3b-4c5e-9a1f-6b2e8d4c7f01';
+            var page = document.getElementById('AppleTVThemeConfigPage');
+
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    document.getElementById('chkEnableTheme').checked = config.EnableTheme !== false;
+                    document.getElementById('chkEnableMobileTabBar').checked = config.EnableMobileTabBar !== false;
+                    document.getElementById('chkHideTechnicalBadges').checked = config.HideTechnicalBadges !== false;
+                    document.getElementById('chkTvReducedBlur').checked = config.TvReducedBlur !== false;
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            document.getElementById('AppleTVThemeConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(pluginId).then(function (config) {
+                    config.EnableTheme = document.getElementById('chkEnableTheme').checked;
+                    config.EnableMobileTabBar = document.getElementById('chkEnableMobileTabBar').checked;
+                    config.HideTechnicalBadges = document.getElementById('chkHideTechnicalBadges').checked;
+                    config.TvReducedBlur = document.getElementById('chkTvReducedBlur').checked;
+                    ApiClient.updatePluginConfiguration(pluginId, config).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                return false;
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>

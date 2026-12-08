@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Apple TV (tvOS / Liquid Glass) Design System — Tokens & Base Canvas
+   Grounded in Apple Human Interface Guidelines:
+   - Two-layer Liquid Glass model (liquid-glass.md)
+   - Permanently dark cinema media surface (dark-mode.md)
+   - Accessible contrast & reduced motion/transparency (accessibility.md)
+   ========================================================================== */
+
+:root {
+  /* Content Layer Surfaces (never glass) */
+  --atv-bg: #0B0B0D;
+  --atv-bg-elevated: #141418;
+  --atv-surface-1: #16161A;
+  --atv-surface-2: #222228;
+  --atv-surface-3: #2C2C34;
+  --atv-separator: rgba(255, 255, 255, 0.09);
+  --atv-hairline: rgba(255, 255, 255, 0.14);
+
+  /* Typography & Ink (contrast against #0B0B0D / #16161A >= 4.5:1) */
+  --atv-label: #F5F5F7;           /* ~18.3:1 on #0B0B0D */
+  --atv-label-secondary: #AEAEB2; /* ~8.8:1 on #0B0B0D */
+  --atv-label-tertiary: #8E8E93;  /* ~5.9:1 on #0B0B0D */
+
+  /* Accents & Signals */
+  --atv-accent: #0A84FF;
+  --atv-accent-hover: #2E95FF;
+  --atv-accent-text: #5AC8FA;
+  --atv-cta-bg: #F5F5F7;
+  --atv-cta-fg: #0B0B0D;
+  --atv-green: #30D158;
+  --atv-amber: #FF9F0A;
+  --atv-red: #FF453A;
+
+  /* Functional Layer — Liquid Glass */
+  --atv-glass-regular-bg: rgba(28, 28, 34, 0.76);
+  --atv-glass-regular-blur: blur(26px) saturate(1.45);
+  --atv-glass-clear-bg: rgba(20, 20, 24, 0.44);
+  --atv-glass-clear-blur: blur(14px) saturate(1.3);
+  --atv-glass-border: rgba(255, 255, 255, 0.16);
+  --atv-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --atv-dimming-layer: rgba(0, 0, 0, 0.35);
+
+  /* Radii */
+  --atv-r-xs: 8px;
+  --atv-r-sm: 10px;
+  --atv-r-md: 14px;
+  --atv-r-lg: 20px;
+  --atv-r-xl: 26px;
+  --atv-r-pill: 9999px;
+
+  /* Elevation & Shadows */
+  --atv-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --atv-shadow-focus: 0 18px 42px rgba(0, 0, 0, 0.72);
+  --atv-shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.76);
+
+  /* Motion */
+  --atv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --atv-dur-fast: 160ms;
+  --atv-dur-med: 260ms;
+
+  /* Typefaces */
+  --atv-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --atv-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Legacy Jellyfin / Theme Variable Alignment */
+  --theme-background-color: var(--atv-bg);
+  --theme-primary-color: var(--atv-accent);
+  --theme-text-color: var(--atv-label);
+}
+
+html,
+body {
+  background-color: var(--atv-bg) !important;
+  color: var(--atv-label) !important;
+  font-family: var(--atv-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip !important;
+}
+
+.mainAnimatedPages,
+.page {
+  overflow-x: clip !important;
+}
+
+.backgroundContainer,
+.backgroundContainer.withBackdrop {
+  background-color: var(--atv-bg) !important;
+  background-image: none !important;
+}
+
+.backdropContainer {
+  filter: saturate(1.1) brightness(0.45);
+  transition: opacity var(--atv-dur-med) var(--atv-ease);
+}
+
+.secondary,
+.fieldDescription,
+.listItemBodyText.secondary,
+.cardText-secondary {
+  color: var(--atv-label-secondary) !important;
+}
+
+::selection {
+  background: rgba(10, 132, 255, 0.38);
+  color: var(--atv-label);
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--atv-r-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility: Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --atv-glass-regular-bg: #16161A;
+    --atv-glass-regular-blur: none;
+    --atv-glass-clear-bg: #16161A;
+    --atv-glass-clear-blur: none;
+    --atv-glass-border: rgba(255, 255, 255, 0.24);
+  }
+}
+
+/* Accessibility: Increased Contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --atv-surface-1: #1A1A20;
+    --atv-surface-2: #282830;
+    --atv-label-secondary: #D1D1D6;
+    --atv-label-tertiary: #AEAEB2;
+    --atv-hairline: rgba(255, 255, 255, 0.34);
+    --atv-glass-border: rgba(255, 255, 255, 0.36);
+  }
+}

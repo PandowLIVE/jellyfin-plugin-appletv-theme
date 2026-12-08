@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Shell, Navigation Header, Tabs, Sidebar Drawer & Mobile Bottom Tab Bar
+   ========================================================================== */
+
+/* Top Header — Transparent over Hero at rest, Liquid Glass on Scroll */
+.skinHeader,
+header.MuiAppBar-root {
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.18) 70%, transparent 100%) !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid transparent !important;
+  color: var(--atv-label) !important;
+  transition:
+    background-color var(--atv-dur-med) var(--atv-ease),
+    backdrop-filter var(--atv-dur-med) var(--atv-ease),
+    border-color var(--atv-dur-med) var(--atv-ease) !important;
+}
+
+html.atv-scrolled .skinHeader,
+html.atv-scrolled header.MuiAppBar-root,
+.skinHeader.skinHeader-withBackground:not(.semiTransparent) {
+  background: var(--atv-glass-regular-bg) !important;
+  background-color: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-regular-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
+  border-bottom-color: var(--atv-glass-border) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), var(--atv-glass-highlight) !important;
+}
+
+/* Keep home hero header transparent until scrolled */
+html:not(.atv-scrolled) body.withSectionTabs .skinHeader.skinHeader-withBackground {
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.74) 0%, rgba(11, 11, 13, 0) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.skinHeader .headerTop {
+  min-height: 56px;
+  padding: 6px max(20px, env(safe-area-inset-right, 20px)) 6px max(20px, env(safe-area-inset-left, 20px)) !important;
+  align-items: center;
+  flex-wrap: nowrap !important;
+}
+
+.skinHeader a,
+.skinHeader button,
+header.MuiAppBar-root a,
+header.MuiAppBar-root button,
+.je-header-actions-row a,
+.je-header-actions-row button {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.skinHeader .pageTitle {
+  font-family: var(--atv-font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+  color: var(--atv-label) !important;
+}
+
+/* Header Action Buttons — Monochrome on Glass, Generous Hit Targets */
+.skinHeader .headerButton,
+.MuiToolbar-root .headerButton {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  margin: 0 3px !important;
+  border-radius: var(--atv-r-pill) !important;
+  color: var(--atv-label) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition:
+    background-color var(--atv-dur-fast) var(--atv-ease),
+    transform var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+.skinHeader .headerButton:hover,
+.MuiToolbar-root .headerButton:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.skinHeader .headerButton:active,
+.MuiToolbar-root .headerButton:active {
+  transform: scale(0.94);
+}
+
+.skinHeader .headerUserButtonRound {
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+
+/* Apple TV Segmented Floating Pill Navigation Tabs */
+.headerTabs {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.headerTabs .emby-tabs-slider,
+.sectionTabs .emby-tabs-slider {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 4px !important;
+  border-radius: var(--atv-r-pill) !important;
+  background: var(--atv-glass-clear-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur);
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
+  border: 1px solid var(--atv-glass-border) !important;
+  box-shadow: var(--atv-glass-highlight);
+}
+
+.headerTabs .emby-tab-button,
+.sectionTabs .emby-tab-button {
+  margin: 0 !important;
+  padding: 7px 18px !important;
+  border-radius: var(--atv-r-pill) !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--atv-label-secondary) !important;
+  border: none !important;
+  min-height: 34px;
+  transition:
+    background-color var(--atv-dur-fast) var(--atv-ease),
+    color var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+.headerTabs .emby-tab-button::after,
+.sectionTabs .emby-tab-button::after {
+  display: none !important;
+}
+
+.headerTabs .emby-tab-button:hover,
+.sectionTabs .emby-tab-button:hover {
+  color: var(--atv-label) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.headerTabs .emby-tab-button-active,
+.sectionTabs .emby-tab-button-active {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0B0B0D !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Sidebar Drawer — macOS / tvOS Liquid Glass Panel */
+.mainDrawer,
+.MuiDrawer-paper {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-regular-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
+  border-right: 1px solid var(--atv-glass-border) !important;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.55) !important;
+}
+
+.mainDrawer .mainDrawer-scrollContainer {
+  padding: 12px 10px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.mainDrawer .sidebarHeader {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--atv-label-tertiary) !important;
+  padding: 14px 14px 6px !important;
+}
+
+.mainDrawer .navMenuOption {
+  margin: 2px 4px !important;
+  padding: 10px 14px !important;
+  border-radius: var(--atv-r-md) !important;
+  min-height: 42px;
+  color: var(--atv-label-secondary) !important;
+  font-weight: 500 !important;
+  transition:
+    background-color var(--atv-dur-fast) var(--atv-ease),
+    color var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+.mainDrawer .navMenuOption:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: var(--atv-label) !important;
+}
+
+.mainDrawer .navMenuOption-selected {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: var(--atv-label) !important;
+  font-weight: 600 !important;
+}
+
+.mainDrawer .navMenuOption-selected .navMenuOptionIcon {
+  color: var(--atv-label) !important;
+}
+
+/* Page Spacing — Prevent Fixed Header Overlap on Non-Hero Pages */
+.page:not(.homePage):not(.itemDetailPage):not(#videoOsdPage) {
+  padding-top: 72px;
+}
+
+/* Custom Mobile Floating Glass Tab Bar (shown only on layout-mobile) */
+.atv-mobile-tabbar {
+  display: none;
+}

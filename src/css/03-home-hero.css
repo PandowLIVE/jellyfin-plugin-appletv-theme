@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Home Hub, Apple TV+ Full-Bleed Media Bar Hero & Carousel Rows
+   ========================================================================== */
+
+:root {
+  --slideshow-height: 76vh;
+  --slideshow-content-top: 63vh;
+  --slideshow-dots-reserve: 26px;
+  --slideshow-gutter: clamp(20px, 4vw, 56px);
+  --slideshow-font: var(--atv-font-sans);
+  --slideshow-bottom-fade: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(11, 11, 13, 0.72) 14%,
+    #000 32%
+  );
+}
+
+#indexPage.homePage {
+  padding-top: 0 !important;
+}
+
+/* Media Bar Hero Container — Preserve MediaBar's absolute top hero positioning */
+#slides-container {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: var(--slideshow-height) !important;
+  min-height: 440px;
+  overflow: hidden !important;
+  background: var(--atv-bg) !important;
+}
+
+#slides-container .backdrop-container,
+#slides-container .slide {
+  border-radius: 0 !important;
+}
+
+#slides-container .backdrop {
+  object-fit: cover;
+  filter: saturate(1.06);
+  border-radius: 0 !important;
+}
+
+/* Multi-stop Cinema Scrims: Soft Left Readability + Seamless Bottom Blend into #0B0B0D */
+#slides-container .backdrop-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 11, 13, 0.84) 0%,
+    rgba(11, 11, 13, 0.44) 44%,
+    rgba(11, 11, 13, 0.08) 100%
+  ) !important;
+  border-radius: 0 !important;
+}
+
+#slides-container .gradient-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 11, 13, 0.42) 0%,
+    transparent 26%,
+    rgba(11, 11, 13, 0.56) 76%,
+    var(--atv-bg) 100%
+  ) !important;
+}
+
+#slides-container .slide-content {
+  max-width: min(640px, 52vw) !important;
+  gap: 12px !important;
+}
+
+@media only screen and (max-width: 767px) {
+  #slides-container .slide-content {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  #slides-container .logo-container .logo {
+    max-width: 78vw !important;
+  }
+}
+
+#slides-container .logo-container {
+  height: 15vh !important;
+  max-height: 124px;
+}
+
+#slides-container .logo-container .logo {
+  max-height: 100% !important;
+  max-width: min(420px, 75vw) !important;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.7)) !important;
+}
+
+#slides-container .plot {
+  font-family: var(--atv-font-sans) !important;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.48 !important;
+  color: rgba(245, 245, 247, 0.88) !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+
+/* Clean Apple TV Metadata Row inside Hero */
+#slides-container .info-container,
+#slides-container .misc-info {
+  font-family: var(--atv-font-sans) !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--atv-label-secondary) !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  gap: 10px !important;
+}
+
+#slides-container .date,
+#slides-container .runTime {
+  font-family: var(--atv-font-sans) !important;
+}
+
+#slides-container .age-rating {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: var(--atv-label) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+  font-size: 0.78rem !important;
+}
+
+#slides-container .genre {
+  font-family: var(--atv-font-sans) !important;
+  font-size: 0.88rem !important;
+  color: var(--atv-label-secondary) !important;
+}
+
+/* Hero Action Buttons */
+#slides-container .play-button {
+  background: var(--atv-cta-bg) !important;
+  color: var(--atv-cta-fg) !important;
+  border-radius: var(--atv-r-pill) !important;
+  height: 46px !important;
+  padding: 0 24px !important;
+  font-family: var(--atv-font-sans) !important;
+  font-weight: 600 !important;
+  font-size: 0.96rem !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+#slides-container .play-button:hover {
+  background: #FFFFFF !important;
+  transform: scale(1.03);
+}
+
+#slides-container .detail-button,
+#slides-container .favorite-button {
+  width: 46px !important;
+  height: 46px !important;
+  background: var(--atv-glass-clear-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur) !important;
+  border: 1px solid var(--atv-glass-border) !important;
+  color: var(--atv-label) !important;
+}
+
+#slides-container .detail-button:hover,
+#slides-container .favorite-button:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Hero Carousel Dots & Arrows */
+#slides-container .dots-container {
+  gap: 6px !important;
+}
+
+#slides-container .dots-container .dot {
+  width: 7px !important;
+  height: 7px !important;
+  margin: 0 !important;
+  border-radius: var(--atv-r-pill) !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+  transform: none !important;
+  transition: width var(--atv-dur-med) var(--atv-ease), background-color var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+#slides-container .dots-container .dot.active {
+  width: 24px !important;
+  transform: none !important;
+  background: var(--atv-label) !important;
+}
+
+#slides-container .arrow {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur);
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
+  border: 1px solid var(--atv-glass-border) !important;
+}
+
+/* Home & Library Section Headers & Scrollers */
+.verticalSection {
+  margin-bottom: 1.5rem !important;
+}
+
+.sectionTitleContainer {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  align-items: baseline !important;
+}
+
+.sectionTitle,
+.sectionTitleTextButton > .sectionTitle {
+  font-family: var(--atv-font-sans) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.022em !important;
+  color: var(--atv-label) !important;
+  margin: 0 !important;
+}
+
+.sectionTitleTextButton {
+  color: var(--atv-label) !important;
+}
+
+.sectionTitleTextButton:hover .sectionTitle {
+  color: #FFFFFF !important;
+}
+
+.emby-scroller {
+  padding-top: 6px !important;
+  padding-bottom: 14px !important;
+}
+
+/* Carousel Left/Right Chevron Buttons */
+.emby-scrollbuttons .emby-scrollbuttons-button {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur);
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
+  border: 1px solid var(--atv-glass-border) !important;
+  color: var(--atv-label) !important;
+  border-radius: var(--atv-r-pill) !important;
+  width: 40px !important;
+  height: 40px !important;
+  box-shadow: var(--atv-shadow-card);
+}
+
+.emby-scrollbuttons .emby-scrollbuttons-button:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  transform: scale(1.06);
+}

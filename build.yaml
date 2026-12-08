@@ -1,0 +1,15 @@
+name: "Apple TV Theme"
+guid: "a7e4f2c1-8d3b-4c5e-9a1f-6b2e8d4c7f01"
+version: "1.0.0.0"
+targetAbi: "10.11.0.0"
+framework: "net9.0"
+overview: "Native Apple TV (tvOS / Liquid Glass) UI theme for Jellyfin and installed extensions"
+description: >
+  Self-hosted Apple TV design system for Jellyfin Web across Desktop, Mobile, and TV layouts.
+  Restyles the home hero, carousels, cards, item details, video player OSD, Better Group,
+  Seerr Bridge, and supporting plugins while hiding technical badge clutter.
+category: "General"
+owner: "PandowLIVE"
+artifacts:
+  - "Jellyfin.Plugin.AppleTVTheme.dll"
+changelog: "Initial release"

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Supporting Plugins & Technical Clutter Suppression
+   - Hides resolution, codec, HDR, bitrate, file size, audio channels, flags,
+     genre/award/status corner badges on cards and detail headers
+   - Preserves watched checkmarks, progress bars, rating, year, runtime & Seerr status
+   ========================================================================== */
+
+/* 1. Hide Jellyfin Enhanced Technical Card Overlays & Corner Badges */
+html.atv-hide-tech-badges .quality-overlay-container,
+html.atv-hide-tech-badges .genre-overlay-container,
+html.atv-hide-tech-badges .language-overlay-container,
+html.atv-hide-tech-badges .rating-overlay-container,
+html.atv-hide-tech-badges .age-rating-overlay-container,
+html.atv-hide-tech-badges .status-overlay-container,
+html.atv-hide-tech-badges .awards-overlay-container,
+html.atv-hide-tech-badges .logo-overlay-container,
+html.atv-hide-tech-badges .custom-overlay-container,
+html.atv-hide-tech-badges .je-tag-host,
+html.atv-hide-tech-badges .je-quality-cat-wrap,
+html.atv-hide-tech-badges .mediaInfoItem-fileSize,
+html.atv-hide-tech-badges .mediaInfoItem-audioLanguage,
+html.atv-hide-tech-badges .audio-languages-container,
+html.atv-hide-tech-badges .je-arr-badge,
+html.atv-hide-tech-badges .arr-badge,
+html.atv-hide-tech-badges .je-awards-badge {
+  display: none !important;
+}
+
+/* Hide verbose secondary technical info rows & mediaInfoIcons (4K/HDR/HEVC/AC3) on Detail Pages */
+html.atv-hide-tech-badges .itemDetailPage .itemMiscInfo-secondary,
+html.atv-hide-tech-badges .itemDetailPage .mediaInfoIcons,
+html.atv-hide-tech-badges .itemDetailPage .mediaInfoStream,
+html.atv-hide-tech-badges .itemDetailPage .itemDetailsGroup .mediaInfo,
+html.atv-hide-tech-badges .itemDetailPage .detailPageSecondaryContainer .mediaInfo,
+html.atv-hide-tech-badges .itemDetailPage .selectVideoContainer:has(select[disabled]) {
+  display: none !important;
+}
+
+/* Keep MediaBar Hero clean of technical codec/HDR clutter if present */
+html.atv-hide-tech-badges #slides-container .spec-quality,
+html.atv-hide-tech-badges #slides-container .spec-codec,
+html.atv-hide-tech-badges #slides-container .spec-hdr,
+html.atv-hide-tech-badges #slides-container .spec-audio {
+  display: none !important;
+}
+
+/* 2. Restyle DiscontinueWatching Remove Button — Calm Clear Liquid Glass */
+.discontinue-watching-button {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur) !important;
+  border: 1px solid var(--atv-glass-border) !important;
+  color: var(--atv-label) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+.discontinue-watching-button:hover {
+  background: rgba(255, 69, 58, 0.88) !important;
+  border-color: rgba(255, 69, 58, 0.9) !important;
+}
+
+/* 3. Restyle HomeScreenSections Discover & Top 10 Indicators */
+.discoverCard-movie::before,
+.discoverCard-tv::before {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-clear-blur);
+  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
+  border: 1px solid var(--atv-glass-border) !important;
+  color: var(--atv-label) !important;
+  font-family: var(--atv-font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  font-size: 0.68rem !important;
+  padding: 4px 10px !important;
+}
+
+/* 4. Restyle Jellyfin Enhanced Active Streams, Launcher, Spoiler Guard & Downloads */
+.je-launcher-panel,
+.je-as-panel-open,
+.je-more-info-modal {
+  background: var(--atv-glass-regular-bg) !important;
+  backdrop-filter: var(--atv-glass-regular-blur) !important;
+  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
+  border: 1px solid var(--atv-glass-border) !important;
+  border-radius: var(--atv-r-lg) !important;
+  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight) !important;
+}
+
+.je-download-card,
+.je-request-card,
+.je-as-card {
+  background: var(--atv-surface-1) !important;
+  border: 1px solid var(--atv-separator) !important;
+  border-radius: var(--atv-r-md) !important;
+}
+
+.je-download-progress-bar,
+.je-as-progress-fill {
+  background: var(--atv-accent) !important;
+  border-radius: var(--atv-r-pill) !important;
+}
