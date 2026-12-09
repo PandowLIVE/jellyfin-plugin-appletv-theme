@@ -111,13 +111,18 @@ html.layout-mobile .sb-modal .sb-dialog {
   border: none !important;
 }
 
+html.layout-mobile .atv-library-hub .card {
+  width: clamp(250px, 72vw, 330px) !important;
+  flex: 0 0 auto !important;
+}
+
 @media (max-width: 600px) {
   .sb-sheet-grabber {
     display: block !important;
   }
 }
 
-/* Mobile Floating Liquid Glass Bottom Tab Bar */
+/* Mobile Floating Solid Matte Bottom Tab Bar */
 html.layout-mobile .atv-mobile-tabbar {
   position: fixed;
   left: 14px;
@@ -126,18 +131,14 @@ html.layout-mobile .atv-mobile-tabbar {
   z-index: 1050;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  gap: 6px;
   padding: 6px;
   border-radius: var(--atv-r-xl);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%),
-    rgba(24, 26, 34, 0.42);
-  backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
-  -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  background: #16161A;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.56);
 }
 
 html.layout-mobile.atv-player-active .atv-mobile-tabbar,

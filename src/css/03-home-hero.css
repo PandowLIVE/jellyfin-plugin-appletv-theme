@@ -3,9 +3,9 @@
    ========================================================================== */
 
 :root {
-  --slideshow-height: 76vh;
-  --slideshow-content-top: 63vh;
-  --slideshow-dots-reserve: 26px;
+  --slideshow-height: 74vh;
+  --slideshow-content-top: 58vh;
+  --slideshow-dots-reserve: 36px;
   --slideshow-gutter: clamp(20px, 4vw, 56px);
   --slideshow-font: var(--atv-font-sans);
   --slideshow-bottom-fade: linear-gradient(
@@ -18,6 +18,14 @@
 
 #indexPage.homePage {
   padding-top: 0 !important;
+}
+
+#indexPage.homePage .homeSectionsContainer {
+  padding-top: 36px !important;
+}
+
+#slides-container .ss-chrome {
+  top: 90px !important;
 }
 
 /* Media Bar Hero Container — Preserve MediaBar's absolute top hero positioning */
@@ -138,7 +146,13 @@
   color: var(--atv-label-secondary) !important;
 }
 
-/* Hero Action Buttons */
+/* Hero Action Buttons — Solid Matte Surfaces & Generous Spacing */
+#slides-container .button-container,
+#slides-container .buttons-container {
+  gap: 12px !important;
+  margin-top: 6px !important;
+}
+
 #slides-container .play-button {
   background: var(--atv-cta-bg) !important;
   color: var(--atv-cta-fg) !important;
@@ -160,21 +174,21 @@
 #slides-container .favorite-button {
   width: 46px !important;
   height: 46px !important;
-  background: var(--atv-glass-clear-bg) !important;
-  backdrop-filter: var(--atv-glass-clear-blur) !important;
-  -webkit-backdrop-filter: var(--atv-glass-clear-blur) !important;
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #1E1E24 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: var(--atv-label) !important;
 }
 
 #slides-container .detail-button:hover,
 #slides-container .favorite-button:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
+  background: #2C2C34 !important;
 }
 
 /* Hero Carousel Dots & Arrows */
 #slides-container .dots-container {
-  gap: 6px !important;
+  gap: 8px !important;
 }
 
 #slides-container .dots-container .dot {
@@ -194,20 +208,22 @@
 }
 
 #slides-container .arrow {
-  background: var(--atv-glass-regular-bg) !important;
-  backdrop-filter: var(--atv-glass-clear-blur);
-  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
-  border: 1px solid var(--atv-glass-border) !important;
+  width: 40px !important;
+  height: 40px !important;
+  background: #1E1E24 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
 /* Home & Library Section Headers & Scrollers */
 .verticalSection {
-  margin-bottom: 1.5rem !important;
+  margin-bottom: 2.25rem !important;
 }
 
 .sectionTitleContainer {
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
+  padding-top: 10px !important;
+  padding-bottom: 12px !important;
   align-items: baseline !important;
 }
 
@@ -240,8 +256,12 @@
 }
 
 /* Reworked Apple TV Channel / Library Hub Tiles (Mes médias: Films, Séries, Collections) */
+.atv-library-hub .itemsContainer {
+  gap: 18px !important;
+}
+
 .atv-library-hub .card {
-  width: clamp(204px, 18.5vw, 260px) !important;
+  width: clamp(320px, 28.5vw, 440px) !important;
   flex: 0 0 auto !important;
 }
 
@@ -251,33 +271,30 @@
 
 .atv-library-hub .cardPadder-overflowBackdrop,
 .atv-library-hub .cardPadder-backdrop {
-  padding-bottom: 46% !important;
+  padding-bottom: 56.25% !important;
 }
 
 .atv-library-hub .cardScalable {
-  border-radius: 20px !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5) !important;
 }
 
 .atv-library-hub .cardImageContainer::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(11, 11, 13, 0.06) 55%, rgba(11, 11, 13, 0.35) 100%);
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.04) 0%, rgba(11, 11, 13, 0.12) 55%, rgba(11, 11, 13, 0.38) 100%);
   pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .atv-library-hub .card:hover .cardScalable {
-    transform: translateY(-4px) scale(1.026) !important;
-    border-color: rgba(255, 255, 255, 0.54) !important;
+    transform: translateY(-4px) scale(1.024) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
     box-shadow:
-      0 18px 42px rgba(0, 0, 0, 0.68),
-      0 0 26px rgba(10, 132, 255, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
+      0 18px 40px rgba(0, 0, 0, 0.68),
+      0 0 0 1px rgba(255, 255, 255, 0.24) !important;
   }
 }
 
@@ -296,19 +313,27 @@
 }
 
 /* Carousel Left/Right Chevron Buttons */
+.emby-scrollbuttons {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
 .emby-scrollbuttons .emby-scrollbuttons-button {
-  background: var(--atv-glass-regular-bg) !important;
-  backdrop-filter: var(--atv-glass-clear-blur);
-  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #1C1C22 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   color: var(--atv-label) !important;
   border-radius: var(--atv-r-pill) !important;
   width: 40px !important;
   height: 40px !important;
-  box-shadow: var(--atv-shadow-card);
+  margin: 0 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
 }
 
 .emby-scrollbuttons .emby-scrollbuttons-button:hover {
-  background: rgba(255, 255, 255, 0.22) !important;
-  transform: scale(1.06);
+  background: #2A2A32 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  transform: scale(1.05);
 }

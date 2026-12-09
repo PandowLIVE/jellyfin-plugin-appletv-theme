@@ -2,10 +2,29 @@
    Media Cards, Detail Pages, Search, Settings, Modals & Login
    ========================================================================== */
 
-/* ---- Content Cards (Opaque Elevated Surfaces — Tactile Apple TV Lift & Sheen) ---- */
+/* ---- Content Cards (Opaque Elevated Surfaces — Substantial Size & Clean Matte Lift) ---- */
 .itemsContainer.scrollSlider,
 .itemsContainer.vertical-wrap {
   padding: 14px 20px 22px 14px !important;
+}
+
+@media (min-width: 900px) {
+  .overflowPortraitCard,
+  .sb-section .scrollSlider .portraitCard {
+    width: clamp(195px, 14.5vw, 232px) !important;
+    flex: 0 0 auto !important;
+  }
+
+  .vertical-wrap .portraitCard,
+  .vertical-wrap .sb-card {
+    width: clamp(188px, 15vw, 224px) !important;
+  }
+
+  .overflowBackdropCard,
+  .backdropCard:not(.atv-library-hub .card) {
+    width: clamp(296px, 22vw, 352px) !important;
+    flex: 0 0 auto !important;
+  }
 }
 
 .itemsContainer .card:first-child .cardScalable {
@@ -133,7 +152,7 @@
   margin-top: 2px !important;
 }
 
-/* Hover Overlay — Bottom Vignette & Frosted Liquid Glass Play Pill */
+/* Hover Overlay — Bottom Vignette & Solid Matte Play Pill */
 .cardOverlayContainer {
   background: linear-gradient(180deg, rgba(11, 11, 13, 0.03) 0%, rgba(11, 11, 13, 0.14) 54%, rgba(11, 11, 13, 0.64) 100%) !important;
   border-radius: var(--atv-r-md) !important;
@@ -141,15 +160,15 @@
 }
 
 .cardOverlayFab-primary {
-  background: rgba(28, 28, 34, 0.62) !important;
-  backdrop-filter: blur(18px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: #1C1C22 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
   color: var(--atv-label) !important;
   width: 52px !important;
   height: 52px !important;
   border-radius: var(--atv-r-pill) !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52) !important;
   transform: scale(0.92);
   transition:
     transform 220ms var(--atv-ease),
@@ -171,12 +190,12 @@
 }
 
 .cardOverlayButton-br .cardOverlayButton {
-  background: var(--atv-glass-regular-bg) !important;
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #1C1C22 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: var(--atv-r-pill) !important;
   width: 34px !important;
   height: 34px !important;
-  margin-left: 4px !important;
+  margin-left: 8px !important;
 }
 
 /* Card Progress Bar & Essential Watched / Episode Count Badges */
@@ -200,10 +219,10 @@
 
 .playedIndicator,
 .countIndicator {
-  background: rgba(20, 20, 24, 0.82) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: #16161A !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: var(--atv-label) !important;
   font-family: var(--atv-font-sans) !important;
   font-weight: 700 !important;
@@ -217,8 +236,8 @@
 }
 
 .playedIndicator {
-  background: rgba(48, 209, 88, 0.22) !important;
-  border-color: rgba(48, 209, 88, 0.48) !important;
+  background: #1B3A24 !important;
+  border-color: rgba(48, 209, 88, 0.5) !important;
   color: #9BF4B1 !important;
 }
 
@@ -304,14 +323,14 @@
 
 /* Primary & Secondary Detail Buttons */
 .itemDetailPage .mainDetailButtons {
-  gap: 10px !important;
-  margin: 16px 0 !important;
+  gap: 12px !important;
+  margin: 20px 0 !important;
   flex-wrap: wrap;
 }
 
 .itemDetailPage .mainDetailButtons .detailButton {
-  background: var(--atv-glass-clear-bg) !important;
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #1E1E24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   color: var(--atv-label) !important;
   border-radius: var(--atv-r-pill) !important;
   min-height: 44px !important;
@@ -323,7 +342,7 @@
 }
 
 .itemDetailPage .mainDetailButtons .detailButton:hover {
-  background: rgba(255, 255, 255, 0.18) !important;
+  background: #2C2C34 !important;
   transform: translateY(-1px);
 }
 
@@ -465,15 +484,15 @@
   background: var(--atv-surface-2) !important;
 }
 
-/* Dialogs & Action Sheets — Regular Liquid Glass */
+/* Dialogs & Action Sheets — Solid Elevated Matte Surface */
 .dialog,
 .actionSheet {
-  background: var(--atv-glass-regular-bg) !important;
-  backdrop-filter: var(--atv-glass-regular-blur) !important;
-  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #16161A !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
   border-radius: var(--atv-r-lg) !important;
-  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight) !important;
+  box-shadow: var(--atv-shadow-sheet) !important;
   color: var(--atv-label) !important;
 }
 

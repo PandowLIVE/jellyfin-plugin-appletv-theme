@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Apple TV (tvOS / Liquid Glass) Design System — Tokens & Base Canvas
+   Apple TV Solid Dark Design System — Tokens & Base Canvas
    Grounded in Apple Human Interface Guidelines:
-   - Two-layer Liquid Glass model (liquid-glass.md)
-   - Permanently dark cinema media surface (dark-mode.md)
-   - Accessible contrast & reduced motion/transparency (accessibility.md)
+   - Solid dark matte surfaces matching app chrome (no Liquid Glass blur)
+   - Permanently dark cinema media surface
+   - Accessible contrast & reduced motion support
    ========================================================================== */
 
 :root {
@@ -31,13 +31,13 @@
   --atv-amber: #FF9F0A;
   --atv-red: #FF453A;
 
-  /* Functional Layer — Liquid Glass */
-  --atv-glass-regular-bg: rgba(28, 28, 34, 0.76);
-  --atv-glass-regular-blur: blur(26px) saturate(1.45);
-  --atv-glass-clear-bg: rgba(20, 20, 24, 0.44);
-  --atv-glass-clear-blur: blur(14px) saturate(1.3);
-  --atv-glass-border: rgba(255, 255, 255, 0.16);
-  --atv-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  /* Functional Layer — Solid Matte Surfaces (no Liquid Glass) */
+  --atv-glass-regular-bg: #16161A;
+  --atv-glass-regular-blur: none;
+  --atv-glass-clear-bg: #1E1E24;
+  --atv-glass-clear-blur: none;
+  --atv-glass-border: rgba(255, 255, 255, 0.10);
+  --atv-glass-highlight: none;
   --atv-dimming-layer: rgba(0, 0, 0, 0.35);
 
   /* Radii */

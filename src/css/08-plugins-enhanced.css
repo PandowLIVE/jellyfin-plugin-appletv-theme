@@ -44,12 +44,12 @@ html.atv-hide-tech-badges #slides-container .spec-audio {
   display: none !important;
 }
 
-/* 2. Restyle DiscontinueWatching Remove Button — Calm Clear Liquid Glass */
+/* 2. Restyle DiscontinueWatching Remove Button — Solid Matte Pill */
 .discontinue-watching-button {
-  background: var(--atv-glass-regular-bg) !important;
-  backdrop-filter: var(--atv-glass-clear-blur) !important;
-  -webkit-backdrop-filter: var(--atv-glass-clear-blur) !important;
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #16161A !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   color: var(--atv-label) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
 }
@@ -62,10 +62,10 @@ html.atv-hide-tech-badges #slides-container .spec-audio {
 /* 3. Restyle HomeScreenSections Discover & Top 10 Indicators */
 .discoverCard-movie::before,
 .discoverCard-tv::before {
-  background: var(--atv-glass-regular-bg) !important;
-  backdrop-filter: var(--atv-glass-clear-blur);
-  -webkit-backdrop-filter: var(--atv-glass-clear-blur);
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #16161A !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   color: var(--atv-label) !important;
   font-family: var(--atv-font-sans) !important;
   font-weight: 600 !important;
@@ -78,12 +78,12 @@ html.atv-hide-tech-badges #slides-container .spec-audio {
 .je-launcher-panel,
 .je-as-panel-open,
 .je-more-info-modal {
-  background: var(--atv-glass-regular-bg) !important;
-  backdrop-filter: var(--atv-glass-regular-blur) !important;
-  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
-  border: 1px solid var(--atv-glass-border) !important;
+  background: #16161A !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
   border-radius: var(--atv-r-lg) !important;
-  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight) !important;
+  box-shadow: var(--atv-shadow-sheet) !important;
 }
 
 .je-download-card,
