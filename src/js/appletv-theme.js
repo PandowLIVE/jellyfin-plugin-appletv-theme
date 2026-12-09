@@ -276,10 +276,20 @@
     // ------------------------------------------------------------------
     // Boot
     // ------------------------------------------------------------------
+    function tagLibraryHubSection() {
+        document.querySelectorAll('.homeSectionsContainer > .verticalSection').forEach((sec) => {
+            const hasCollectionCard = !!sec.querySelector(
+                '[data-type="CollectionFolder"], a[href*="topParentId="], .smallBackdropCard[data-isfolder="true"]'
+            );
+            sec.classList.toggle('atv-library-hub', hasCollectionCard);
+        });
+    }
+
     function onRouteOrViewChange() {
         scheduleViewportUpdate();
         syncNavbarActiveLink();
         syncMobileTabBar();
+        tagLibraryHubSection();
         scheduleAnchor();
     }
 
@@ -290,6 +300,7 @@
         updateViewportState();
         syncNavbarActiveLink();
         syncMobileTabBar();
+        tagLibraryHubSection();
         loadServerConfig();
 
         window.addEventListener('scroll', scheduleViewportUpdate, { passive: true });
@@ -306,6 +317,7 @@
             updateViewportState();
             syncNavbarActiveLink();
             syncMobileTabBar();
+            tagLibraryHubSection();
         }, 1500);
     }
 

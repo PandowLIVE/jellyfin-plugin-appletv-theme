@@ -230,8 +230,69 @@
 }
 
 .emby-scroller {
-  padding-top: 6px !important;
-  padding-bottom: 14px !important;
+  padding-top: 8px !important;
+  padding-bottom: 16px !important;
+}
+
+.emby-scroller.padded-left,
+.padded-top-focusscale.emby-scroller {
+  padding-left: max(12px, calc(3.3% - 14px)) !important;
+}
+
+/* Reworked Apple TV Channel / Library Hub Tiles (Mes médias: Films, Séries, Collections) */
+.atv-library-hub .card {
+  width: clamp(204px, 18.5vw, 260px) !important;
+  flex: 0 0 auto !important;
+}
+
+.atv-library-hub .cardBox {
+  margin-bottom: 10px !important;
+}
+
+.atv-library-hub .cardPadder-overflowBackdrop,
+.atv-library-hub .cardPadder-backdrop {
+  padding-bottom: 46% !important;
+}
+
+.atv-library-hub .cardScalable {
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+.atv-library-hub .cardImageContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(11, 11, 13, 0.06) 55%, rgba(11, 11, 13, 0.35) 100%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atv-library-hub .card:hover .cardScalable {
+    transform: translateY(-4px) scale(1.026) !important;
+    border-color: rgba(255, 255, 255, 0.54) !important;
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.68),
+      0 0 26px rgba(10, 132, 255, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
+  }
+}
+
+.atv-library-hub .cardText {
+  display: none !important;
+}
+
+.atv-library-hub .cardOverlayButton-br {
+  opacity: 0;
+  transition: opacity 180ms var(--atv-ease);
+}
+
+.atv-library-hub .card:hover .cardOverlayButton-br,
+.atv-library-hub .card:focus-within .cardOverlayButton-br {
+  opacity: 1;
 }
 
 /* Carousel Left/Right Chevron Buttons */

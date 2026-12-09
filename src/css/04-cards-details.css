@@ -5,8 +5,15 @@
 /* ---- Content Cards (Opaque Elevated Surfaces — Tactile Apple TV Lift & Sheen) ---- */
 .itemsContainer.scrollSlider,
 .itemsContainer.vertical-wrap {
-  padding-top: 12px !important;
-  padding-bottom: 20px !important;
+  padding: 14px 20px 22px 14px !important;
+}
+
+.itemsContainer .card:first-child .cardScalable {
+  transform-origin: 12% center !important;
+}
+
+.itemsContainer .card:last-child .cardScalable {
+  transform-origin: 88% center !important;
 }
 
 .card {

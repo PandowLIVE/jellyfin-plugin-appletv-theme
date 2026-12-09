@@ -129,11 +129,15 @@ html.layout-mobile .atv-mobile-tabbar {
   gap: 4px;
   padding: 6px;
   border-radius: var(--atv-r-xl);
-  background: var(--atv-glass-regular-bg);
-  backdrop-filter: var(--atv-glass-regular-blur);
-  -webkit-backdrop-filter: var(--atv-glass-regular-blur);
-  border: 1px solid var(--atv-glass-border);
-  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(24, 26, 34, 0.42);
+  backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 html.layout-mobile.atv-player-active .atv-mobile-tabbar,

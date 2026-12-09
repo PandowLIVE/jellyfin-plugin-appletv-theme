@@ -354,3 +354,91 @@
   border-radius: var(--atv-r-md) !important;
   padding: 10px 12px !important;
 }
+
+/* SeerrBridge v1.14.0 Discover Filter Pills & Carousel Hover Breathing Room */
+.sb-section .sb-fallback {
+  padding: 14px 20px 22px 14px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+.sb-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 22px !important;
+}
+
+.sb-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sb-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 0;
+}
+
+.sb-filter-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.sb-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 15px;
+  border-radius: var(--atv-r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
+    rgba(24, 26, 34, 0.42);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: var(--atv-label-secondary);
+  font-family: var(--atv-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--atv-ease),
+    color 160ms var(--atv-ease),
+    border-color 160ms var(--atv-ease),
+    transform 160ms var(--atv-ease);
+}
+
+.sb-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+}
+
+.sb-pill.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 239, 246, 0.9) 100%);
+  border-color: transparent;
+  color: #0B0B0D;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 #FFFFFF;
+}
+
+.sb-clear-filters {
+  border-color: rgba(255, 69, 58, 0.42);
+  color: #FF8E88;
+}
+
+.sb-clear-filters:hover {
+  background: rgba(255, 69, 58, 0.22);
+  border-color: rgba(255, 69, 58, 0.65);
+  color: #FFFFFF;
+}

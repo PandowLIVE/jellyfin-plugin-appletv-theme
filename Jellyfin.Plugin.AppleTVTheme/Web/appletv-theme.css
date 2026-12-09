@@ -181,12 +181,12 @@ header.MuiAppBar-root {
 html.atv-scrolled .skinHeader,
 html.atv-scrolled header.MuiAppBar-root,
 .skinHeader.skinHeader-withBackground:not(.semiTransparent) {
-  background: var(--atv-glass-regular-bg) !important;
-  background-color: var(--atv-glass-regular-bg) !important;
-  backdrop-filter: var(--atv-glass-regular-blur) !important;
-  -webkit-backdrop-filter: var(--atv-glass-regular-blur) !important;
+  background: linear-gradient(180deg, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.28) 72%, transparent 100%) !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-bottom: none !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32) !important;
+  box-shadow: none !important;
 }
 
 /* Keep home hero header transparent until scrolled */
@@ -230,14 +230,21 @@ header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root {
   display: inline-flex !important;
   align-items: center !important;
   gap: 2px !important;
-  padding: 4px 6px !important;
+  padding: 5px 7px !important;
   margin-right: auto !important;
   border-radius: var(--atv-r-pill) !important;
-  background: rgba(24, 24, 30, 0.64) !important;
-  backdrop-filter: blur(26px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(1.5) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.09) 100%),
+    rgba(24, 26, 34, 0.34) !important;
+  backdrop-filter: blur(32px) saturate(185%) brightness(1.08) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(185%) brightness(1.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset -1px 0 0 rgba(255, 255, 255, 0.14) !important;
   max-width: calc(100vw - 320px);
   overflow-x: auto;
   scrollbar-width: none;
@@ -256,7 +263,8 @@ header.MuiAppBar-root .MuiStack-root > a {
   font-weight: 600 !important;
   letter-spacing: -0.01em !important;
   text-transform: none !important;
-  color: var(--atv-label-secondary) !important;
+  color: rgba(245, 245, 247, 0.78) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
   transition:
     background-color 160ms var(--atv-ease),
     color 160ms var(--atv-ease),
@@ -264,14 +272,18 @@ header.MuiAppBar-root .MuiStack-root > a {
 }
 
 header.MuiAppBar-root .MuiStack-root > a:hover {
-  background: rgba(255, 255, 255, 0.11) !important;
-  color: var(--atv-label) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 header.MuiAppBar-root .MuiStack-root > a.atv-nav-active {
-  background: rgba(255, 255, 255, 0.94) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 239, 246, 0.9) 100%) !important;
   color: #0B0B0D !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+  text-shadow: none !important;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 #FFFFFF !important;
 }
 
 header.MuiAppBar-root .MuiStack-root > a.atv-nav-active:not([href="#/"]) svg,
@@ -280,9 +292,12 @@ header.MuiAppBar-root .MuiStack-root > a.atv-nav-active:not([href="#/"]) .materi
 }
 
 header.MuiAppBar-root .MuiStack-root > a[href="#/"].atv-nav-active {
-  background: rgba(255, 255, 255, 0.18) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%) !important;
   color: #FFFFFF !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
 }
 
 header.MuiAppBar-root .je-header-actions-host {
@@ -300,10 +315,15 @@ header.MuiAppBar-root .je-header-buttons-tray .headerButton {
   padding: 6px !important;
   margin: 0 2px !important;
   border-radius: var(--atv-r-pill) !important;
-  background: rgba(24, 24, 30, 0.52) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(24, 26, 34, 0.34) !important;
+  backdrop-filter: blur(26px) saturate(175%) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(175%) brightness(1.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
   color: var(--atv-label) !important;
   transition:
     background-color 160ms var(--atv-ease),
@@ -711,8 +731,69 @@ header.MuiAppBar-root .MuiAvatar-root {
 }
 
 .emby-scroller {
-  padding-top: 6px !important;
-  padding-bottom: 14px !important;
+  padding-top: 8px !important;
+  padding-bottom: 16px !important;
+}
+
+.emby-scroller.padded-left,
+.padded-top-focusscale.emby-scroller {
+  padding-left: max(12px, calc(3.3% - 14px)) !important;
+}
+
+/* Reworked Apple TV Channel / Library Hub Tiles (Mes médias: Films, Séries, Collections) */
+.atv-library-hub .card {
+  width: clamp(204px, 18.5vw, 260px) !important;
+  flex: 0 0 auto !important;
+}
+
+.atv-library-hub .cardBox {
+  margin-bottom: 10px !important;
+}
+
+.atv-library-hub .cardPadder-overflowBackdrop,
+.atv-library-hub .cardPadder-backdrop {
+  padding-bottom: 46% !important;
+}
+
+.atv-library-hub .cardScalable {
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+
+.atv-library-hub .cardImageContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(11, 11, 13, 0.06) 55%, rgba(11, 11, 13, 0.35) 100%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atv-library-hub .card:hover .cardScalable {
+    transform: translateY(-4px) scale(1.026) !important;
+    border-color: rgba(255, 255, 255, 0.54) !important;
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.68),
+      0 0 26px rgba(10, 132, 255, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
+  }
+}
+
+.atv-library-hub .cardText {
+  display: none !important;
+}
+
+.atv-library-hub .cardOverlayButton-br {
+  opacity: 0;
+  transition: opacity 180ms var(--atv-ease);
+}
+
+.atv-library-hub .card:hover .cardOverlayButton-br,
+.atv-library-hub .card:focus-within .cardOverlayButton-br {
+  opacity: 1;
 }
 
 /* Carousel Left/Right Chevron Buttons */
@@ -741,8 +822,15 @@ header.MuiAppBar-root .MuiAvatar-root {
 /* ---- Content Cards (Opaque Elevated Surfaces — Tactile Apple TV Lift & Sheen) ---- */
 .itemsContainer.scrollSlider,
 .itemsContainer.vertical-wrap {
-  padding-top: 12px !important;
-  padding-bottom: 20px !important;
+  padding: 14px 20px 22px 14px !important;
+}
+
+.itemsContainer .card:first-child .cardScalable {
+  transform-origin: 12% center !important;
+}
+
+.itemsContainer .card:last-child .cardScalable {
+  transform-origin: 88% center !important;
 }
 
 .card {
@@ -2096,6 +2184,94 @@ header.MuiAppBar-root .MuiAvatar-root {
   padding: 10px 12px !important;
 }
 
+/* SeerrBridge v1.14.0 Discover Filter Pills & Carousel Hover Breathing Room */
+.sb-section .sb-fallback {
+  padding: 14px 20px 22px 14px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+.sb-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 22px !important;
+}
+
+.sb-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sb-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 0;
+}
+
+.sb-filter-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.sb-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 15px;
+  border-radius: var(--atv-r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
+    rgba(24, 26, 34, 0.42);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: var(--atv-label-secondary);
+  font-family: var(--atv-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--atv-ease),
+    color 160ms var(--atv-ease),
+    border-color 160ms var(--atv-ease),
+    transform 160ms var(--atv-ease);
+}
+
+.sb-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+}
+
+.sb-pill.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 239, 246, 0.9) 100%);
+  border-color: transparent;
+  color: #0B0B0D;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 #FFFFFF;
+}
+
+.sb-clear-filters {
+  border-color: rgba(255, 69, 58, 0.42);
+  color: #FF8E88;
+}
+
+.sb-clear-filters:hover {
+  background: rgba(255, 69, 58, 0.22);
+  border-color: rgba(255, 69, 58, 0.65);
+  color: #FFFFFF;
+}
+
 /* --- 08-plugins-enhanced.css --- */
 /* ==========================================================================
    Supporting Plugins & Technical Clutter Suppression
@@ -2331,11 +2507,15 @@ html.layout-mobile .atv-mobile-tabbar {
   gap: 4px;
   padding: 6px;
   border-radius: var(--atv-r-xl);
-  background: var(--atv-glass-regular-bg);
-  backdrop-filter: var(--atv-glass-regular-blur);
-  -webkit-backdrop-filter: var(--atv-glass-regular-blur);
-  border: 1px solid var(--atv-glass-border);
-  box-shadow: var(--atv-shadow-sheet), var(--atv-glass-highlight);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(24, 26, 34, 0.42);
+  backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(30px) saturate(185%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 html.layout-mobile.atv-player-active .atv-mobile-tabbar,
