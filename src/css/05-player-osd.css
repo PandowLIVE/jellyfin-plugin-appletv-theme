@@ -16,7 +16,7 @@
 }
 
 .videoOsdBottom .osdControls {
-  max-width: min(980px, 94vw);
+  max-width: min(1160px, 96vw);
   margin: 0 auto !important;
   padding: 12px 20px !important;
   border-radius: var(--atv-r-xl) !important;
@@ -27,18 +27,92 @@
   box-shadow: var(--atv-shadow-sheet) !important;
 }
 
+/* Keep all playback control bar icons on a single row */
+.videoOsdBottom .buttons,
+.videoOsdBottom .videoOsdBottom-buttons {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 2px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.videoOsdBottom .buttons::-webkit-scrollbar,
+.videoOsdBottom .videoOsdBottom-buttons::-webkit-scrollbar {
+  display: none !important;
+}
+
+.videoOsdBottom .buttons > *,
+.videoOsdBottom .videoOsdBottom-buttons > * {
+  flex-shrink: 0 !important;
+}
+
+.videoOsdBottom .volumeButtons {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.videoOsdBottom .osdVolumeSliderContainer {
+  width: 72px !important;
+  max-width: 72px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Remove ratings (native & Jellyfin Enhanced OSD ratings) from the playback control bar */
+.videoOsdBottom .btnUserRating,
+.videoOsdBottom .starRatingContainer,
+.videoOsdBottom .mediaInfoCriticRating,
+.videoOsdBottom .mediaInfoOfficialRating,
+.videoOsdBottom .osdMediaInfo,
+.videoOsdBottom #je-osd-rating-container,
+.videoOsdBottom .je-osd-rating,
+.videoOsdBottom .je-osd-ratings,
+.videoOsdBottom .je-osd-rating-container,
+.videoOsdBottom .osd-rating,
+.videoOsdBottom .osd-ratings,
+.videoOsdBottom .osd-rating-container,
+.videoOsdBottom .osdRatingBadge,
+.videoOsdBottom [id*="osd-rating" i],
+.videoOsdBottom [class*="osd-rating" i],
+.videoOsdBottom [id*="osdRating" i],
+.videoOsdBottom [class*="osdRating" i],
+.videoOsdBottom .rating-overlay-container,
+.videoOsdBottom .age-rating-overlay-container {
+  display: none !important;
+}
+
 .videoOsdBottom .osdTimeText,
 .videoOsdBottom .osdText {
   font-family: var(--atv-font-sans) !important;
   font-variant-numeric: tabular-nums !important;
   color: var(--atv-label) !important;
   font-weight: 600 !important;
+  white-space: nowrap !important;
 }
 
 .videoOsdBottom .paper-icon-button-light {
+  flex-shrink: 0 !important;
+  padding: 6px !important;
   color: var(--atv-label) !important;
   border-radius: var(--atv-r-pill) !important;
   transition: background-color var(--atv-dur-fast) var(--atv-ease), transform var(--atv-dur-fast) var(--atv-ease) !important;
+}
+
+@media (max-width: 600px) {
+  .videoOsdBottom .osdControls {
+    padding: 10px 12px !important;
+  }
+
+  .videoOsdBottom .buttons .paper-icon-button-light,
+  .videoOsdBottom .videoOsdBottom-buttons .paper-icon-button-light {
+    padding: 5px !important;
+  }
 }
 
 .videoOsdBottom .paper-icon-button-light:hover {
